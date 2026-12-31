@@ -1,0 +1,27 @@
+{
+  "bridge": { "host": "SERVER_ADDRESS", "port": 5400, "fallback_hosts": [] },
+  "default_tv": "lounge",
+  "tvs": [
+    {
+      "id": "lounge",
+      "name": "Living room",
+      "label": "Living room TV",
+      "kind": "lg",
+      "ip": "TV_ADDRESS",
+      "mac": "TV_MAC",
+      "wake_on_lan": true,
+      "quick": ["sleep"]
+    }
+  ],
+  "people": [{ "id": "person1", "name": "Person 1" }],
+  "home": {
+    "look": "night",
+    "scenes": ["night", "golden", "water", "fog", "dawn"],
+    "scene_seconds": 20,
+    "dock_size": 10
+  },
+  "phone_remote": true,
+  "ask": { "enabled": false },
+  "weather": { "lat": 40.7128, "lon": -74.006, "place": "New York", "timezone": "America/New_York" },
+  "country": "US"
+}

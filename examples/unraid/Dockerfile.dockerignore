@@ -1,0 +1,3 @@
+# The image only needs bridge/requirements.txt; the repo is mounted at run time.
+*
+!bridge/requirements.txt

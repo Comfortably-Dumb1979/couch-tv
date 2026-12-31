@@ -1,0 +1,41 @@
+# couch-tv bridge on Unraid, for an LG TV. Steps: docs/UNRAID.md. Run from the repo folder:
+#   docker compose -f examples/unraid/compose.yaml up -d --build
+name: couch-tv
+services:
+  couch-tv:
+    build:
+      context: ../..
+      dockerfile: examples/unraid/Dockerfile
+    image: couch-tv-unraid:local
+    container_name: couch-tv
+    # The server's own network, so the bridge can reach the TV and wake it. It listens on port 5400.
+    network_mode: host
+    restart: unless-stopped
+    init: true
+    # Unraid's nobody:users, not root, with no way to gain more rights.
+    user: "99:100"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      # config.json, bridge/data/ (the TV's pairing key, history) and lg-key/ live here, so a rebuild keeps them.
+      - ../..:/app
+    environment:
+      TZ: ${TZ:-UTC}
+      PORT: ${PORT:-5400}
+      HOME: /tmp/home
+      PYTHONDONTWRITEBYTECODE: "1"
+      # The phone remote's password. Compose refuses to start without one.
+      BRIDGE_KEY: ${BRIDGE_KEY:?set BRIDGE_KEY in examples/unraid/.env (docs/UNRAID.md, step 2)}
+      # From the TV's Developer Mode app.
+      LG_PASSPHRASE: ${LG_PASSPHRASE:-}
+    healthcheck:
+      test: ["CMD-SHELL", "/venv/bin/python -c \"import os,urllib.request as u; u.urlopen('http://127.0.0.1:' + os.environ['PORT'] + '/api/health', timeout=5)\""]
+      interval: 1m
+      timeout: 10s
+      start_period: 3m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    labels:
+      net.unraid.docker.managed: composeman
+      net.unraid.docker.webui: "http://[IP]:${PORT:-5400}/"
