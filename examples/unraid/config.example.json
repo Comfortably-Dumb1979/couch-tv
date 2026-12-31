@@ -18,7 +18,8 @@
     "look": "night",
     "scenes": ["night", "golden", "water", "fog", "dawn"],
     "scene_seconds": 20,
-    "dock_size": 10
+    "dock_size": 10,
+    "wx_unit": "f"
   },
   "phone_remote": true,
   "ask": { "enabled": false },
